@@ -12,6 +12,7 @@ build/
 # Local secrets & cookies (never commit!)
 .env
 .env.*
+!.env.example
 *.secret
 *.key
 cookies/
