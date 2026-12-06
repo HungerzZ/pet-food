@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哈基米猫粮配料尺 — 点 3 下防踩坑，10 秒扫配料表</title>
+  <meta name="description" content="猫粮配料尺：哈基米萌系选粮防坑小工具，点 3 下测出你家猫该避开什么猫粮坑；也支持贴配料表 10 秒按配料四查法拆解猫粮虚标蛋白账与隐形碳水估算。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="hero-badge">🐾 哈基米口粮质检局 · 猫粮配料尺</div>
+          <h1>买哈基米口粮前，先测 3 秒再下单</h1>
+          <p class="hero-sub">
+            不用背一堆复杂参数！<strong>点 3 下</strong>就告诉你家小猫最怕踩啥坑；手头有袋粮，也能<strong>贴 1 段配料表直接扫雷</strong>。
+          </p>
+        </div>
+
+        <div class="mascot-wrap">
+          <button
+            type="button"
+            class="mascot-btn mood-happy"
+            id="mascotBtn"
+            aria-label="点一下跟哈基米小猫打招呼"
+            title="点我摸摸头～"
+          >
+            <svg class="hajimi-svg" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+              <!-- 背景光晕 -->
+              <circle cx="60" cy="64" r="46" fill="#FFE6D6" />
+              <!-- 猫耳朵 -->
+              <path class="ear-left" d="M26 52 L22 18 L52 34 Z" fill="#FFA65C" stroke="#5A3320" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M29 45 L27 26 L45 36 Z" fill="#FFB8B8" />
+              <path class="ear-right" d="M94 52 L98 18 L68 34 Z" fill="#FFA65C" stroke="#5A3320" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M91 45 L93 26 L75 36 Z" fill="#FFB8B8" />
+              <!-- 炸毛特效（红灯哈气时显示） -->
+              <g class="hiss-sparks">
+                <path d="M12 34 L4 28 M14 44 L4 44 M108 34 L116 28 M106 44 L116 44" stroke="#D93829" stroke-width="3" stroke-linecap="round" />
+              </g>
+              <!-- 脸蛋 -->
+              <ellipse cx="60" cy="66" rx="38" ry="33" fill="#FFB774" stroke="#5A3320" stroke-width="3.2" />
+              <!-- 额头橘猫M纹 -->
+              <path d="M52 35 L55 44 M60 33 L60 45 M68 35 L65 44" stroke="#D87330" stroke-width="3" stroke-linecap="round" />
+              <!-- 软萌白下巴 -->
+              <ellipse cx="60" cy="79" rx="22" ry="15" fill="#FFF7EE" />
+              <!-- 腮红 -->
+              <ellipse cx="34" cy="72" rx="7" ry="4.5" fill="#FF9AA2" opacity="0.7" />
+              <ellipse cx="86" cy="72" rx="7" ry="4.5" fill="#FF9AA2" opacity="0.7" />
+              <!-- 胡须 -->
+              <path d="M20 67 L32 69 M18 75 L31 75 M100 67 L88 69 M102 75 L89 75" stroke="#5A3320" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- 表情1：开心哈基米（默认/绿灯） -->
+              <g class="face-happy">
+                <circle cx="44" cy="61" r="5.5" fill="#3B2316" />
+                <circle cx="42.5" cy="59" r="2" fill="#FFFFFF" />
+                <circle cx="76" cy="61" r="5.5" fill="#3B2316" />
+                <circle cx="74.5" cy="59" r="2" fill="#FFFFFF" />
+                <polygon points="57,69 63,69 60,73" fill="#FF7B89" />
+                <path d="M52 75 Q56 80 60 74 Q64 80 68 75" fill="none" stroke="#5A3320" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- 表情2：歪头疑惑哈基米（黄灯） -->
+              <g class="face-curious">
+                <circle cx="44" cy="61" r="5.5" fill="#3B2316" />
+                <circle cx="43" cy="59.5" r="1.8" fill="#FFFFFF" />
+                <path d="M70 61 L82 61" stroke="#3B2316" stroke-width="3.2" stroke-linecap="round" />
+                <polygon points="57,69 63,69 60,73" fill="#FF7B89" />
+                <path d="M54 78 Q60 75 66 78" fill="none" stroke="#5A3320" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- 表情3：炸毛哈气哈基米（红灯预警） -->
+              <g class="face-hiss">
+                <path d="M38 56 L50 62 M82 56 L70 62" stroke="#3B2316" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="44" cy="63" r="4" fill="#3B2316" />
+                <circle cx="76" cy="63" r="4" fill="#3B2316" />
+                <polygon points="57,69 63,69 60,72.5" fill="#FF6B7B" />
+                <path d="M51 81 Q60 72 69 81 Z" fill="#D93829" stroke="#5A3320" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M54 76 L55.5 80 M66 76 L64.5 80" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <!-- 小肉垫 -->
+              <ellipse cx="42" cy="98" rx="9" ry="7" fill="#FFF7EE" stroke="#5A3320" stroke-width="2.6" />
+              <ellipse cx="78" cy="98" rx="9" ry="7" fill="#FFF7EE" stroke="#5A3320" stroke-width="2.6" />
+            </svg>
+          </button>
+          <div class="mascot-bubble" id="mascotBubble" aria-live="polite">
+            哈基米上线！点 3 下帮本喵挑干饭好粮～
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-switch" id="modeSwitch" role="group" aria-label="选择使用方式">
+        <button
+          type="button"
+          class="mode-btn active"
+          id="tabQuick"
+          aria-pressed="true"
+          data-mode="quick"
+        >
+          ✨ 3 秒哈基米避坑测（不用打字）
+        </button>
+        <button
+          type="button"
+          class="mode-btn"
+          id="tabScan"
+          aria-pressed="false"
+          data-mode="scan"
+        >
+          📷 查手头这袋粮（传图/贴链接）
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 模式一：默认首屏 3 步点选快测（0 打字门槛） -->
+    <section class="card" id="quickPanel" aria-label="3 秒选粮避坑快测">
+      <div class="quiz-step">
+        <div class="step-label">🐾 1. 你家哈基米现在啥状态？</div>
+        <div class="choice-grid choice-grid-4" id="quickProfileGroup" role="group" aria-label="选择猫咪情况">
+          <button type="button" class="choice-card" data-value="kitten" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🍼</span>
+            <span class="choice-title">小奶猫哈基米</span>
+            <span class="choice-sub">1 岁内长身体</span>
+          </button>
+          <button type="button" class="choice-card active" data-value="adult" aria-pressed="true">
+            <span class="choice-emoji" aria-hidden="true">🍚</span>
+            <span class="choice-title">干饭哈基米</span>
+            <span class="choice-sub">成年日常稳妥</span>
+          </button>
+          <button type="button" class="choice-card" data-value="sensitive" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🫧</span>
+            <span class="choice-title">玻璃胃哈基米</span>
+            <span class="choice-sub">爱软便/黑下巴</span>
+          </button>
+          <button type="button" class="choice-card" data-value="neutered" aria-pressed="false">
+            <span class="choice-emoji" aria-hidden="true">🥟</span>
+            <span class="choice-title">胖猪猪哈基米</span>
+            <span class="choice-sub">绝育控重中</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-step">
+        <div class="step-label">🐟 2. 打算花多少钱买一斤猫粮？</div>
+        <div class="choice-grid choice-grid-4" id="quickBudgetGroup" role="group" aria-label="选择每斤预算">
+          <button type="button" class="choice-card" data-value="under25" aria-pressed="false">
+            <span class="choice-title">25 元/斤以内</span>
+            <span class="choice-sub">学生党/平价稳妥</span>
+          </button>
+          <button type="button" class="choice-card active" data-value="25to45" aria-pressed="true">
+            <span class="choice-title">25~45 元/斤</span>
+            <span class="choice-sub">主力热销/烘焙档</span>
+          </button>
+          <button type="button" class="choice-card" data-value="45to70" aria-pressed="false">
+            <span class="choice-title">45~70 元/斤</span>
+            <span class="choice-sub">经典进口/高阶鲜肉</span>
+          </button>
+          <button type="button" class="choice-card" data-value="70plus" aria-pressed="false">
+            <span class="choice-title">70 元/斤以上</span>
+            <span class="choice-sub">顶配进口/主食冻干</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-step">
+        <div class="step-label">⚡ 3. 你现在最怕踩哪些坑？<span class="step-tag">可多选</span></div>
+        <div class="chip-group" id="quickWorryGroup" role="group" aria-label="多选最担心的坑">
+          <button type="button" class="chip-btn active" data-value="just_pick" aria-pressed="true">懒得研究，求省心</button>
+          <button type="button" class="chip-btn" data-value="fake_protein" aria-pressed="false">怕买到虚标高蛋白</button>
+          <button type="button" class="chip-btn" data-value="soft_stool" aria-pressed="false">怕软便/黑下巴</button>
+          <button type="button" class="chip-btn" data-value="oem_trap" aria-pressed="false">怕贴牌网红溢价</button>
+          <button type="button" class="chip-btn" data-value="picky_palatant" aria-pressed="false">怕吃挑嘴/含诱食剂</button>
+          <button type="button" class="chip-btn" data-value="fake_import" aria-pressed="false">怕假进口/品控翻车</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="quickSubmitBtn">🐾 出报告！看看本喵该避开啥坑</button>
+
+      <!-- 3 步快测结果卡 -->
+      <div class="quick-result" id="quickResult" hidden aria-live="polite">
+        <h2 id="quickResultHeading" class="sr-only" tabindex="-1">你的哈基米避坑结果</h2>
+        <div class="quick-badge" id="quickBadge"></div>
+        <p class="quick-headline" id="quickHeadline"></p>
+
+        <div class="quick-columns">
+          <div class="quick-box quick-box-warn">
+            <h3>😾 哈气预警：这档最容易踩的 2 个坑</h3>
+            <ul id="quickPitfalls"></ul>
+          </div>
+          <div class="quick-box quick-box-good">
+            <h3>😻 哈基米保命口诀：对症照着挑</h3>
+            <ul id="quickRules"></ul>
+          </div>
+        </div>
+
+        <div class="quick-next-bar">
+          <span>手头正好有看中的猫粮想验真身？</span>
+          <button type="button" class="btn-soft" id="jumpToScanBtn">传商品截图 / 贴链接，让哈基米 10 秒扫雷 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模式二：传商品截图 / 贴商品链接 / 粘配料表三合一 -->
+    <section class="card" id="scanPanel" aria-label="传商品截图或贴链接扫雷" hidden>
+      <div class="card-head">
+        <h2>📷 传商品截图或贴链接，10 秒看哈基米哈不哈气</h2>
+        <button type="button" class="btn-link" id="resetBtn">清空</button>
+      </div>
+
+      <form id="analyzerForm" novalidate>
+        <div class="upload-zone" id="uploadZone">
+          <input
+            id="imageInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="sr-only"
+          />
+          <div class="upload-empty" id="uploadEmpty">
+            <div class="upload-icon" aria-hidden="true">📸</div>
+            <div class="upload-title">点这里传商品截图 / 拍配料袋背面（最省事！）</div>
+            <div class="upload-sub">支持手机选相册截图、拖图进来，或直接按 Ctrl+V 粘贴截图（≤ 6MB）</div>
+            <button type="button" class="btn-soft upload-trigger" id="pickImageBtn">选择截图 / 拍照</button>
+          </div>
+          <div class="upload-preview" id="uploadPreview" hidden>
+            <img id="previewImg" alt="已上传的猫粮商品截图预览" />
+            <div class="upload-preview-meta">
+              <div class="upload-file-name" id="uploadFileName"></div>
+              <div class="upload-file-hint">点击下方按钮，哈基米会自动识别图里的配料表并扫雷</div>
+              <button type="button" class="btn-link" id="removeImageBtn">移除图片换一张</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="or-divider" aria-hidden="true"><span>或者贴商品链接 / 分享口令 / 配料表</span></div>
+
+        <div class="field">
+          <label for="rawIngredients" class="sr-only">粘贴商品链接、分享口令或配料表文字</label>
+          <textarea
+            id="rawIngredients"
+            rows="3"
+            placeholder="直接贴淘宝 / 抖音 / 小红书商品链接、分享口令，或者配料表文字都行～（带图扫雷时这里可不填）"
+          ></textarea>
+        </div>
+
+        <div class="sample-row">
+          <span class="sample-tip">不想传图？点一下看效果：</span>
+          <div class="sample-bar" id="sampleBar" aria-label="一键体验示例"></div>
+        </div>
+
+        <details class="advanced-box" id="advancedBox">
+          <summary>想顺手算「隐形碳水」和「每斤单价」？点这里补充（可不填）</summary>
+          <div class="advanced-body">
+            <div class="nutrition-grid">
+              <div class="num-box">
+                <label for="protein">粗蛋白 ≥%</label>
+                <input id="protein" type="number" step="0.1" min="1" max="80" placeholder="如 40" />
+              </div>
+              <div class="num-box">
+                <label for="fat">粗脂肪 ≥%</label>
+                <input id="fat" type="number" step="0.1" min="1" max="50" placeholder="如 16" />
+              </div>
+              <div class="num-box">
+                <label for="fiber">粗纤维 ≤%</label>
+                <input id="fiber" type="number" step="0.1" min="0" max="25" placeholder="如 4" />
+              </div>
+              <div class="num-box">
+                <label for="ash">粗灰分 ≤%</label>
+                <input id="ash" type="number" step="0.1" min="0" max="25" placeholder="如 9" />
+              </div>
+              <div class="num-box">
+                <label for="moisture">水分 ≤%</label>
+                <input id="moisture" type="number" step="0.1" min="0" max="30" placeholder="如 10" />
+              </div>
+            </div>
+
+            <div class="optional-row">
+              <div class="field">
+                <label for="catProfile">你家哈基米状态</label>
+                <select id="catProfile">
+                  <option value="adult">干饭哈基米（成年健康）</option>
+                  <option value="sensitive">玻璃胃哈基米（易软便）</option>
+                  <option value="neutered">胖猪猪哈基米（绝育控重）</option>
+                  <option value="kitten">小奶猫哈基米（1 岁内）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priceYuan">整袋价格（元）</label>
+                <input id="priceYuan" type="number" step="0.1" min="0" placeholder="选填" />
+              </div>
+              <div class="field">
+                <label for="weightKg">整袋重量（kg）</label>
+                <input id="weightKg" type="number" step="0.1" min="0" placeholder="选填" />
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="error-box" id="errorBox" role="alert" hidden></div>
+        <div class="info-box" id="infoBox" role="status" hidden></div>
+
+        <button type="submit" class="btn-primary" id="scanSubmitBtn">🐾 10 秒一键扫雷</button>
+      </form>
+
+      <!-- 扫雷结果区 -->
+      <div class="scan-result" id="resultSection" hidden aria-live="polite">
+        <h2 id="resultHeading" class="sr-only" tabindex="-1">配料扫雷结果</h2>
+        <div class="verdict-banner" id="verdictBanner">
+          <div class="score-circle">
+            <span class="score-num" id="scoreNum">--</span>
+            <span class="score-unit">分</span>
+          </div>
+          <div class="verdict-text">
+            <div class="verdict-label" id="verdictLabel"></div>
+            <p class="verdict-headline" id="verdictHeadline"></p>
+            <div class="verdict-meta" id="verdictMeta"></div>
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="metricsStrip" hidden></div>
+
+        <h3 class="sub-heading">「配料四查法」质检单</h3>
+        <div class="checks-grid" id="checksGrid"></div>
+
+        <h3 class="sub-heading">配料表红绿灯透视</h3>
+        <div class="legend">
+          <span class="pill pill-good">明确真肉</span>
+          <span class="pill pill-meal">明确肉粉</span>
+          <span class="pill pill-warn">谷物/淀粉/留意</span>
+          <span class="pill pill-bad">植物蛋白/不明肉/红灯</span>
+        </div>
+        <div class="ingredient-cloud" id="ingredientCloud"></div>
+
+        <div class="tips-box">
+          <h4>🐱 哈基米专属提醒</h4>
+          <ul id="profileTipsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下方清爽收口区：随用户选择自动联动 -->
+    <section class="card offers-card" id="offersSection" aria-labelledby="offers-heading">
+      <div class="card-head">
+        <h2 id="offers-heading">🐟 懒得一款款翻？直接看帮你筛好的省心参考</h2>
+      </div>
+      <p class="offers-intro" id="offersIntro">
+        下面按你选的哈基米状态和预算，给出各档位参考方向与选品位示例（下单前请以商品最新实拍包装为准）：
+      </p>
+      <p class="affiliate-note" id="affiliateNote" hidden></p>
+
+      <div class="tier-tabs" id="tierTabs" role="group" aria-label="按预算筛选推荐">
+        <button type="button" class="tab-btn active" data-tier="all" aria-pressed="true">全部预算</button>
+        <button type="button" class="tab-btn" data-tier="under25" aria-pressed="false">25元/斤内</button>
+        <button type="button" class="tab-btn" data-tier="25to45" aria-pressed="false">25~45元/斤</button>
+        <button type="button" class="tab-btn" data-tier="45to70" aria-pressed="false">45~70元/斤</button>
+        <button type="button" class="tab-btn" data-tier="70plus" aria-pressed="false">70元/斤以上</button>
+      </div>
+
+      <div class="plans-grid" id="plansGrid"></div>
+
+      <div class="guide-box" id="guideBox">
+        <div class="guide-left">
+          <span class="guide-tag">🎁 哈基米省事懒人包</span>
+          <h3 id="guideTitle"></h3>
+          <p class="guide-contrast" id="guideContrast"></p>
+          <div class="guide-preview">
+            <div class="preview-title">先送你 3 条立刻能用的避坑口诀：</div>
+            <ul id="guidePreviewList"></ul>
+          </div>
+        </div>
+        <div class="guide-right">
+          <div class="guide-price" id="guidePrice"></div>
+          <a id="guideBuyBtn" class="btn-secondary" href="#guideBox" target="_blank" rel="noopener noreferrer">看完整 50 款排雷表</a>
+          <p class="guide-note" id="guideFallbackNote" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card disclaimer-card" aria-labelledby="dissuade-heading">
+      <h2 id="dissuade-heading">🚨 先劝退：这几种情况别靠这页乱选普通干粮</h2>
+      <ul class="dissuade-list">
+        <li><strong>猫咪反复蹲砂盆却尿不出/尿很少、或伴随哀嚎精神差：</strong>这可能是危及生命的尿闭急症，<strong>请立即送宠物医院急诊</strong>，千万不要观望或想着靠换猫粮解决！</li>
+        <li><strong>猫咪正在持续呕吐、拉血或处于疾病治疗期：</strong>别在网上自己换普通商品粮，请直接遵医嘱处理或使用医生指定的处方粮。</li>
+        <li><strong>只喂主食罐头或专业配比生骨肉：</strong>干粮避坑规则用不上，不用多花钱买干粮表。</li>
+      </ul>
+      <p class="legal-note">
+        免责声明：「猫粮配料尺」仅依据产品包装公开标注的配料表与营养成分承诺值做客观规则拆解，不针对特定品牌作贬损，也不替代兽医建议；实际配方请以收到包装为准。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      🐾 哈基米猫粮配料尺 · 用大白话算清猫粮虚标蛋白账与隐形碳水估算
+    </div>
+  </footer>
+
+  <script src="analyzer.js"></script>
+  <script src="offers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

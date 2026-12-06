@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & Build
+node_modules/
+dist/
+build/
+
+# Local secrets & cookies (never commit!)
+.env
+.env.*
+*.secret
+*.key
+cookies/
+auth/
+
+# Scratch / Temp / Logs
+*.log
+tmp/
+temp/
+.ocr-report*
